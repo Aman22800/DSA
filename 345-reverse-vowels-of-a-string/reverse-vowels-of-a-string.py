@@ -1,21 +1,18 @@
 class Solution:
     def reverseVowels(self, s: str) -> str:
-        vowels=["a","i","o","u","e","A","I","O","U","E"]
-        ans=""
-        stack=[]
-        for i in s:
-            if i in vowels:
-                stack.append(i)
-        #print(stack)
+        vowels = set("aeiouAEIOU")
+        s = list(s)
 
-        for i in s:
-            if i in vowels:
-                ans+=stack.pop()
+        l, r = 0, len(s) - 1
+
+        while l < r:
+            if s[l] not in vowels:
+                l += 1
+            elif s[r] not in vowels:
+                r -= 1
             else:
-                ans+=i
-            #print(ans)
-        return ans
+                s[l], s[r] = s[r], s[l]
+                l += 1
+                r -= 1
 
-        
-
-        
+        return "".join(s)
