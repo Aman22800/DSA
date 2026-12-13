@@ -3,18 +3,14 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        insert=0
-        zero=0
-        for i in nums:
-            if i==0:
-                zero+=1
-            else:
-                nums[insert]=i
-                insert+=1
-        
-        for j in range(insert,len(nums)):
-            nums[insert]=0
-            insert+=1
+
+        #swap approach
+        insert = 0
+
+        for i in range(len(nums)):
+            if nums[i] != 0:
+                nums[insert], nums[i] = nums[i], nums[insert]
+                insert += 1
             
             
     
